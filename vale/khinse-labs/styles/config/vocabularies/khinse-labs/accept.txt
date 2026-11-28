@@ -34,3 +34,7 @@ Quarkus
 (?i)fixup
 [A-Za-z0-9]+_[A-Za-z0-9_]+
 cloc
+(?i)mts
+(?i)commitlint
+(?i)actionlint
+(?i)shellcheck
