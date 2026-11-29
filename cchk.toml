@@ -1,7 +1,7 @@
 # Commit rules for every khinse-labs repository, for commit-check (https://commit-check.com).
 # The Commit Check GitHub App applies this file to pull requests in every repository without a config
 # of its own. For the local hooks, a repository adds a .lefthook/cchk.toml. This line starts it:
-#   inherit_from = "github:khinse-labs/.github@v0.1.0:cchk.toml"
+#   inherit_from = "github:khinse-labs/.github@v1.0.0:cchk.toml"
 # Then the file sets what it needs to and nothing more. See lefthook/conventions.yml.
 
 [commit]
