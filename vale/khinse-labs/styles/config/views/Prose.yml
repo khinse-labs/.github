@@ -1,0 +1,13 @@
+# Picks the prose of a YAML or TOML file, which is the string values of these keys at any depth,
+# such as the name and description of a manifest, an issue form or a workflow input. Keys, ids and
+# `run:` scripts are not prose. Vale also lints the comments, by the `yaml` or `toml` grammar. The
+# view joins the items of an `options` list, one per line. An alert then points at one item.
+engine: dasel
+scopes:
+  - name: text
+    expr: >-
+      search($key == "name" || $key == "description" || $key == "title" || $key == "summary" ||
+      $key == "label" || $key == "placeholder" || $key == "message" || $key == "about")
+  - name: text
+    expr: search($key == "options")
+    join: "\n"
