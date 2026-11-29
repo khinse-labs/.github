@@ -44,14 +44,12 @@ See GitHub's guide to [default community health files](https://docs.github.com/e
 ```yaml
 remotes:
   - git_url: https://github.com/khinse-labs/.github
-    ref: v0.1.0
+    ref: v1.0.0
     configs:
       - lefthook/conventions.yml
 ```
 
-The Vale `commit-msg` job and the `comment-ratio` job came after `v1.3.0`. To get them, pin a tag cut after that change.
-
-The repository's `.lefthook/cchk.toml` starts with `inherit_from = "github:khinse-labs/.github@v0.1.0:cchk.toml"`. Run `lefthook install` in each clone.
+The repository's `.lefthook/cchk.toml` starts with `inherit_from = "github:khinse-labs/.github@v1.0.0:cchk.toml"`. Run `lefthook install` in each clone.
 
 The `comment-ratio` job of the pre-commit hook counts the lines of each staged file with [cloc](https://github.com/AlDanial/cloc), which mise fetches on first use. A file with 5 or more lines of code fails when its comment lines are more than half its code lines. Move the long explanation to the docs, and keep the comments that the code cannot show.
 
@@ -83,7 +81,7 @@ jobs:
     permissions:
       contents: write # the called workflow tags and publishes. It can never hold more than this job
     # Pin the latest tag of khinse-labs/.github.
-    uses: khinse-labs/.github/.github/workflows/release.yml@v0.1.0
+    uses: khinse-labs/.github/.github/workflows/release.yml@v1.0.0
     with:
       bump: ${{ inputs.bump }}
       # include-paths: apps/app/** packages/**
@@ -118,7 +116,7 @@ jobs:
 
 ### Notes
 
-- **Pin the caller to a tag, such as `@v0.1.0`.** Callers pin the shared config to tags of this repository (`cchk.toml`, `lefthook/conventions.yml`, `cliff.toml`), and the workflow follows the same rule. `v0.1.0` is the first tag of this workflow. The maintainers create it right after the workflow merges.
+- **Pin the caller to a tag, such as `@v1.0.0`.** Callers pin the shared config to tags of this repository (`cchk.toml`, `lefthook/conventions.yml`, `cliff.toml`), and the workflow follows the same rule. `v0.1.0` is the first tag of this workflow. The maintainers create it right after the workflow merges.
 - **Keep the default of `cliff-ref` on a tag that exists.** If a change to `cliff.toml` alters versions or notes, merge it and make the tag. Then raise the default in a new PR and make a new tag. A change that touches comments and nothing else does not need a new default.
 - **The calling job needs `contents: write`.** A called workflow cannot use a permission that its caller does not give it. Keep `permissions: contents: read` for the rest of the caller.
 - **A release made with `GITHUB_TOKEN` does not start other workflows.** Workflows on `release` or on a pushed tag do not run. Deploy in a job of the caller instead. That job has `needs:` for the release job and reads `tag` (see the example). Do not deploy in a separate workflow on the tag.
