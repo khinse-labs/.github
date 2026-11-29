@@ -25,6 +25,7 @@ GitHub uses a file from here for any repository in the organisation that does no
 | [`cchk.toml`](cchk.toml) | Shared commit-check rules, read by the Git hooks and the Commit Check GitHub App |
 | [`vale/khinse-labs/`](vale/khinse-labs/) | Shared Vale package: the Vale config of every repository, described [below](#shared-vale-config) |
 | [`.github/workflows/vale-package.yml`](.github/workflows/vale-package.yml) | Checks the Vale package, builds `khinse-labs.zip` from `vale/khinse-labs/` and attaches it to a release |
+| [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml) | Runs actionlint on the workflow files when a pull request changes one |
 
 ## Notes for maintainers
 

@@ -13,11 +13,11 @@ on:
   pull_request:
     paths:
       - vale/**
-      - .github/workflows/*.yml
-      - README.md
-      - cchk.toml
-      - cliff.toml
-      - lefthook/conventions.yml
+      - .github/**
+      - "*.md"
+      - "*.toml"
+      - profile/**
+      - lefthook/**
   release:
     types: [published]
   workflow_dispatch:
@@ -105,18 +105,22 @@ jobs:
           vale sync --plain-progress
 
       # Lints the prose files with the synced package, so a bad rule name or level, or a broken view,
-      # fails.
+      # fails. The root .md files include CODE_OF_CONDUCT.md, which the package config skips. The
+      # vocabulary .txt files and the LICENSE are not prose, so no glob names them.
       - name: Lint the repository prose with the package
         working-directory: ${{ runner.temp }}/vale-test
         run: |
           set -euo pipefail
           vale --config .vale.ini \
-            "$GITHUB_WORKSPACE/README.md" \
-            "$GITHUB_WORKSPACE/cchk.toml" \
-            "$GITHUB_WORKSPACE/cliff.toml" \
+            "$GITHUB_WORKSPACE"/*.md \
+            "$GITHUB_WORKSPACE"/*.toml \
+            "$GITHUB_WORKSPACE/profile/README.md" \
+            "$GITHUB_WORKSPACE"/.github/*.md \
+            "$GITHUB_WORKSPACE"/.github/*.yml \
+            "$GITHUB_WORKSPACE"/.github/*/*.yml \
             "$GITHUB_WORKSPACE/lefthook/conventions.yml" \
             "$GITHUB_WORKSPACE/vale/khinse-labs/.vale.ini" \
-            "$GITHUB_WORKSPACE"/.github/workflows/*.yml
+            "$GITHUB_WORKSPACE"/vale/khinse-labs/styles/config/views/*.yml
 
   package:
     name: Build and upload khinse-labs.zip
