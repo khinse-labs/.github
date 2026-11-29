@@ -46,9 +46,9 @@ jobs:
           ref: ${{ github.event_name != 'pull_request' && format('refs/tags/{0}', inputs.tag || github.event.release.tag_name) || '' }}
           persist-credentials: false
 
-      # Vale 3.28.1 ignores the #sha256: of a Packages entry, so this step checks each one itself.
-      # It reads the entries from the package .vale.ini, the one place that lists them. Every
-      # entry must be a URL over HTTPS, with a digest. `vale sync` downloads them again in the next step.
+      # Vale 3.29.0 checks the #sha256: of a Packages entry during `vale sync`. This step also
+      # requires that every entry is a URL over HTTPS, with a digest, which `vale sync` does not.
+      # It reads the entries from the package .vale.ini, the one place that lists them.
       - name: Check the package digests
         run: |
           set -euo pipefail
@@ -76,8 +76,8 @@ jobs:
       # A replaced archive then fails the check.
       - name: Install Vale
         env:
-          VALE_VERSION: 3.28.1
-          VALE_SHA256: 068954ad869ebec24b8dec6ebcd1cbb1fd5f5a83e966a35baedfae8b2cdc093a
+          VALE_VERSION: 3.29.0
+          VALE_SHA256: 00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64
         run: |
           set -euo pipefail
           archive="vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
