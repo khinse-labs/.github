@@ -8,15 +8,15 @@
 commit-msg:
   jobs:
     - name: commit-check
-      run: uvx --quiet commit-check@2.18.3 --no-banner --config .lefthook/cchk.toml --message {1}
+      run: uvx --quiet commit-check@2.18.3 --no-banner --config .lefthook/cchk.toml --message "{1}"
     # Without a .vale.ini the repository does not use Vale. With one, a missing vale fails, as uv does.
     - name: vale
       run: |
         [ -f .vale.ini ] || exit 0
-        case "$(head -n 1 {1})" in
+        case "$(head -n 1 "{1}")" in
           "Merge "* | "Revert "* | "Reapply "* | "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
         esac
-        vale --path=COMMIT_EDITMSG < {1}
+        vale --path=COMMIT_EDITMSG < "{1}"
 
 pre-commit:
   jobs:
