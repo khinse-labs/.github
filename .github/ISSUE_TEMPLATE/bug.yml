@@ -38,6 +38,14 @@ body:
       description: What happened instead. Include screenshots or error messages if you have them.
     validations:
       required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario that fails
+      description: Optional for a report. A maintainer adds it before the work starts.
+      placeholder: "- [ ] **S1** Given ..., when ..., then ..."
+    validations:
+      required: false
   - type: input
     id: device
     attributes:

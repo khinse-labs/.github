@@ -1,5 +1,5 @@
 name: Task
-description: Tooling, dependencies, docs, reviews or operations work that does not change behaviour for users.
+description: Work that users do not notice, such as tooling, dependencies, docs, reviews or operations.
 type: Task
 body:
   - type: dropdown
@@ -27,6 +27,7 @@ body:
       label: Done when
       description: Concrete conditions that close this issue.
       placeholder: |
-        - [ ] ...
+        - [ ] **C1** ...
+        - [ ] **C2** ...
     validations:
       required: true

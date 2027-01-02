@@ -8,11 +8,15 @@ Most work should start as an issue, to track and discuss it before building it. 
 
 | Form    | Issue type | Use it for                                                                      |
 | ------- | ---------- | ------------------------------------------------------------------------------- |
-| Bug     | Bug        | Something broken or not behaving as expected                                    |
-| Feature | Feature    | New behaviour for users, with required acceptance criteria                      |
+| Bug     | Bug        | Something does not work as it always should have                                |
+| Feature | Feature    | Something new that users can do or see, with scenarios as acceptance criteria   |
 | Task    | Task       | Tooling, dependencies, docs, reviews and operations, with no user-facing change |
 
-Releases are milestones. Split a big feature into sub-issues.
+Releases are milestones. An issue without one is still in triage.
+
+- Size a feature as one complete goal of the user, with all its scenarios. Expect about 8 to 25. Use sub-issues to group different types of work for it.
+- For a bug, write the one scenario that fails. For a task, write checks.
+- Write scenarios for the current milestone and the next one. A later idea can be one line.
 
 ### Project board
 
@@ -36,12 +40,12 @@ The organisation uses GitHub's default labels: `bug`, `documentation`, `duplicat
 
 ## Pull requests
 
-- **Make PRs small** and focused on one concern.
+- **Make PRs small** and focused on one concern. A large issue can have more than one PR: write `Part of #<issue>` in each, and `Closes #<issue>` in the last one.
 - **Tests with every feature.** New behaviour comes with tests, and a bug fix comes with a regression test.
 - **Docs in the same PR.** If a change affects behaviour, setup or architecture, update the docs in the same PR.
 - **Decisions belong in the PR.** A decision record or doc change goes in the same PR as the code that needed it. To record a decision, do not open a PR that changes docs and no code.
 - The repository's checks must pass.
-- Fill in the pull request template, including `Closes #<issue>` if an issue exists.
+- Fill in the pull request template, including the linked issue if one exists.
 
 ### Merging
 

@@ -4,18 +4,21 @@
 
 ## Linked issue
 
+<!-- Use "Part of #N" for a PR that does not finish the issue, and "Closes #N" for the last one. -->
+
 Closes #
 
-## Type
+## Testing
 
-<!-- Tick one. The PR title must be a Conventional Commit, as it becomes the squash commit. -->
+<!-- Pass or fail for each scenario or check of the issue, such as S1 or C1, with the command and its result. Add screenshots for a UI change. -->
 
-- [ ] `feat`: new feature
-- [ ] `fix`: bug fix
-- [ ] `docs`: documentation and nothing else
-- [ ] `refactor`: no behaviour change
-- [ ] `test`: tests and nothing else
-- [ ] `chore` / `build` / `ci`: tooling or maintenance
+## Risk
+
+<!-- What breaks if this is wrong? Name sign-in, user data, migrations, secrets, deploys and breaking changes, if any. -->
+
+## How to revert
+
+<!-- Is a revert of the squash commit enough? If not, say what stays behind, such as a migration. -->
 
 ## Checklist
 
@@ -27,4 +30,4 @@ Closes #
 
 ## Notes for review
 
-<!-- Screenshots, trade-offs, follow-ups. Optional. -->
+<!-- Trade-offs, follow-ups, and where to look first. Optional. -->

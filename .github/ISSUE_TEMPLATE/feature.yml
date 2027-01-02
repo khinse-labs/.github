@@ -6,7 +6,8 @@ body:
     id: problem
     attributes:
       label: Problem
-      description: What problem does this solve, and for whom?
+      description: Who needs this, and why?
+      placeholder: When ..., I want ..., so that ...
     validations:
       required: true
   - type: textarea
@@ -20,12 +21,14 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria
-      description: Concrete, testable conditions that this must meet to count as done.
+      description: >-
+        One scenario for each thing that a person does and the result that they see. Include the error
+        and empty cases. Leave this empty for an idea that is not planned yet.
       placeholder: |
-        - [ ] Given ..., when ..., then ...
-        - [ ] ...
+        - [ ] **S1** Given ..., when ..., then ...
+        - [ ] **S2** Given ..., when ..., then ...
     validations:
-      required: true
+      required: false
   - type: textarea
     id: open-questions
     attributes:
