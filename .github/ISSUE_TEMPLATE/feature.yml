@@ -14,7 +14,7 @@ body:
     id: proposal
     attributes:
       label: Proposal
-      description: How you want it to work.
+      description: How you want it to work. Use the terms of the repository's glossary if it has one. A sketch or a link to a similar screen helps.
     validations:
       required: true
   - type: textarea
